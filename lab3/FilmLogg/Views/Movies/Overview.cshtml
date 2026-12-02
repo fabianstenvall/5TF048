@@ -1,0 +1,32 @@
+@model List<FilmLogg.ViewModels.MovieOverviewRow>
+
+@{
+    ViewData["Title"] = "Översikt";
+}
+
+<h1>Filmöversikt</h1>
+<p>Datan hämtas från databasvyn movie_overview.</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titel</th>
+            <th>År</th>
+            <th>Speltid</th>
+            <th>Studio</th>
+            <th>Antal skådespelare</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@row.Id">@row.Title</a></td>
+                <td>@row.ReleaseYear</td>
+                <td>@row.RuntimeMinutes min</td>
+                <td>@row.StudioName</td>
+                <td>@row.ActorCount</td>
+            </tr>
+        }
+    </tbody>
+</table>

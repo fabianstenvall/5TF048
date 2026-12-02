@@ -1,0 +1,28 @@
+@model FilmLogg.ViewModels.MovieDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Movie.Title;
+}
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<h1>@Model.Movie.Title (@Model.Movie.ReleaseYear)</h1>
+
+<p>Speltid: @Model.RuntimeFormatted</p>
+<p>Studio: @(Model.Studio != null ? Model.Studio.Name : "Ingen studio")</p>
+
+<h2>Skådespelare</h2>
+<ul>
+    @foreach (var member in Model.Cast)
+    {
+        <li>@member.ActorName som @member.RoleName</li>
+    }
+</ul>
+
+<a asp-action="Edit" asp-route-id="@Model.Movie.Id" class="btn btn-primary">Redigera</a>
+<a asp-action="Delete" asp-route-id="@Model.Movie.Id" class="btn btn-outline-danger">Radera</a>
+<a asp-action="Cast" asp-route-id="@Model.Movie.Id" class="btn btn-outline-primary">Hantera skådespelare</a>
+<a asp-action="Index" class="btn btn-secondary">Tillbaka till listan</a>

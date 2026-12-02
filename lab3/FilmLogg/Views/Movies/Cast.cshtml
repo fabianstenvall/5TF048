@@ -1,0 +1,72 @@
+@model FilmLogg.ViewModels.CastManageViewModel
+
+@{
+    ViewData["Title"] = "Skådespelare i " + Model.MovieTitle;
+}
+
+<h1>Skådespelare i @Model.MovieTitle</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+@if (!Model.Cast.Any())
+{
+    <p>Inga skådespelare är kopplade till filmen ännu.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Skådespelare</th>
+                <th>Roll</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var member in Model.Cast)
+            {
+                <tr>
+                    <td>@member.ActorName</td>
+                    <td>@member.RoleName</td>
+                    <td>
+                        <form asp-action="RemoveCast" method="post">
+                            <input type="hidden" name="movieId" value="@Model.MovieId" />
+                            <input type="hidden" name="actorId" value="@member.ActorId" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Ta bort</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2>Lägg till skådespelare</h2>
+
+<form asp-action="Cast" method="post">
+    <input type="hidden" asp-for="MovieId" />
+
+    <div class="mb-3">
+        <label asp-for="ActorId" class="form-label"></label>
+        <select asp-for="ActorId" asp-items="Model.Actors" class="form-select">
+            <option value="0">-- Välj skådespelare --</option>
+        </select>
+        <span asp-validation-for="ActorId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RoleName" class="form-label"></label>
+        <input asp-for="RoleName" class="form-control" />
+        <span asp-validation-for="RoleName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lägg till</button>
+    <a asp-action="Details" asp-route-id="@Model.MovieId" class="btn btn-secondary">Tillbaka till filmen</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

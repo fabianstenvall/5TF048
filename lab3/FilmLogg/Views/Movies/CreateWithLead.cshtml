@@ -1,0 +1,58 @@
+@model FilmLogg.ViewModels.MovieWithLeadViewModel
+
+@{
+    ViewData["Title"] = "Ny film med huvudroll";
+}
+
+<h1>Ny film med huvudroll</h1>
+<p>Filmen och huvudrollen sparas med en lagrad procedur. Går något fel sparas ingenting.</p>
+
+<form asp-action="CreateWithLead" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ReleaseYear" class="form-label"></label>
+        <input asp-for="ReleaseYear" class="form-control" />
+        <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RuntimeMinutes" class="form-label"></label>
+        <input asp-for="RuntimeMinutes" class="form-control" />
+        <span asp-validation-for="RuntimeMinutes" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StudioId" class="form-label"></label>
+        <select asp-for="StudioId" asp-items="Model.Studios" class="form-select">
+            <option value="">Ingen studio</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ActorId" class="form-label"></label>
+        <select asp-for="ActorId" asp-items="Model.Actors" class="form-select">
+            <option value="0">-- Välj skådespelare --</option>
+        </select>
+        <span asp-validation-for="ActorId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RoleName" class="form-label"></label>
+        <input asp-for="RoleName" class="form-control" />
+        <span asp-validation-for="RoleName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Spara</button>
+    <a asp-action="Index" class="btn btn-secondary">Avbryt</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
